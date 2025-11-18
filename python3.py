@@ -29,7 +29,7 @@ def get_book(book_id: int):
 @app.post("/books")
 def create_book(book: Book):
     new_id = max([b["id"] for b in books]) + 1 if books else 1
-    book_data = book.dict()
+    book_data = book.model_dump()
     book_data["id"] = new_id
     books.append(book_data)
     return book_data
@@ -38,7 +38,7 @@ def create_book(book: Book):
 def update_book(book_id: int, book: Book):
     for index, existing_book in enumerate(books):
         if existing_book["id"] == book_id:
-            updated_book = book.dict()
+            updated_book = book.model_dump()
             updated_book["id"] = book_id
             books[index] = updated_book
             return updated_book
